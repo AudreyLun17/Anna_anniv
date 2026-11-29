@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Anna 🎀</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #faeeee;
+    color: #704b50;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    animation: fadeIn 1s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 25px;
+    color: #b17c83;
+}
+
+h1 {
+    font-size: clamp(40px, 8vw, 75px);
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 35px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 450px;
+    margin-bottom: 25px;
+}
+
+.decoration {
+    font-size: 65px;
+    margin: 20px;
+}
+
+button {
+    background: #b77c86;
+    color: white;
+    border: none;
+    padding: 17px 30px;
+    border-radius: 35px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: Arial, sans-serif;
+}
+
+button:hover {
+    background: #925b66;
+    transform: scale(1.05);
+}
+
+.small {
+    font-size: 13px;
+    color: #ad8589;
+    margin-top: 30px;
+}
+
+.gift {
+    background: white;
+    border: 1px solid #efd6d8;
+    border-radius: 25px;
+    padding: 35px 25px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 10px 40px #d9b8ba55;
+}
+
+.gift-emoji {
+    font-size: 90px;
+    margin: 20px;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.5s;
+}
+
+.gift-emoji:hover {
+    transform: rotate(10deg) scale(1.1);
+}
+
+#giftContent {
+    display: none;
+    animation: fadeIn 1s ease;
+}
+
+#giftContent.show {
+    display: block;
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    font-size: 22px;
+    pointer-events: none;
+    animation: fall 4s linear forwards;
+    z-index: 10;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 : ANNIVERSAIRE -->
+
+<section class="page active" id="page1">
+
+    <div class="eyebrow">A SPECIAL DAY ✨</div>
+
+    <div class="decoration">🎀</div>
+
+    <h1>Happy Birthday<br>Anna !</h1>
+
+    <p>
+        Aujourd'hui est un jour spécial...
+        <br>
+        Et évidemment, je ne pouvais pas
+        laisser passer ton anniversaire
+        sans une petite surprise !
+    </p>
+
+    <button onclick="goToGift()">
+        CLIQUE ICI POUR TON CADEAU 🎁
+    </button>
+
+    <div class="small">
+        Made with love, just for you ♡
+    </div>
+
+</section>
+
+<!-- PAGE 2 : REVELATION -->
+
+<section class="page" id="page2">
+
+    <div class="eyebrow">YOUR LITTLE SURPRISE</div>
+
+    <h2>Alors Anna...</h2>
+
+    <p>
+        Tu pensais vraiment que j'allais
+        oublier ton cadeau ? 👀
+        <br>
+        Clique sur le paquet pour découvrir !
+    </p>
+
+    <div class="gift">
+
+        <div class="gift-emoji" onclick="openGift()">
+            🎁
+        </div>
+
+        <div id="giftContent">
+
+            <div class="eyebrow">SURPRISE !!!</div>
+
+            <h2>Ton cadeau 💗</h2>
+
+            <h2 style="font-size:27px;">
+                [TON CADEAU ICI]
+            </h2>
+
+            <p>
+                [ÉCRIS ICI TON MESSAGE PERSONNALISÉ
+                POUR ANNA]
+            </p>
+
+            <p>
+                J'espère que ça te fera plaisir !
+                <br>
+                Je t'embrasse fort ♡
+            </p>
+
+            <div class="decoration">🥂💐</div>
+
+        </div>
+
+    </div>
+
+    <div class="small">
+        Best birthday girl ever ♡
+    </div>
+
+</section>
+
+<script>
+
+function goToGift() {
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+    confetti();
+}
+
+function openGift() {
+    document.getElementById("giftContent").classList.add("show");
+    confetti();
+}
+
+function confetti() {
+    const emojis = ["💗", "✨", "🎀", "🌸", "💕", "⭐"];
+
+    for (let i = 0; i < 35; i++) {
+        const element = document.createElement("div");
+        element.className = "confetti";
+        element.innerText =
+            emojis[Math.floor(Math.random() * emojis.length)];
+
+        element.style.left = Math.random() * 100 + "vw";
+        element.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        document.body.appendChild(element);
+
+        setTimeout(() => element.remove(), 5000);
+    }
+}
+
+</script>
+
+</body>
+</html>
